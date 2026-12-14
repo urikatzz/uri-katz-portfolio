@@ -8,8 +8,8 @@ My work spans Unity and C#, authoritative multiplayer, backend services, analyti
 
 The portfolio has two connected experiences:
 
-- **Classic portfolio — `index.html`**: browse company projects, personal games, 3D artwork, experience, education, and technologies. Use the top navigation to jump between Games, 3D art, and contact. Project cards include available browser, download, Google Play, or App Store links.
-- **The Little Climb — `adventure.html`** follows a fox across 15 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
+- **Classic portfolio — `index.html`** opens with [Game Software Factory](https://github.com/urikatzz/hermes-factory), a team of AI agents in Hermes that helps me build and playtest Unity games. Select the factory floor screenshot to see the agents and their work orders at full size. The rest of the portfolio covers professional projects, personal games and 3D artwork.
+- **The Little Climb — `adventure.html`** follows a fox across 16 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
 
 ### Playing The Little Climb
 
@@ -17,9 +17,9 @@ Climb with **↑ / ↓**, **W / S**, the on-screen arrows, a mouse wheel or a tr
 
 On each island, the fox turns its head to follow your mouse. It faces the ladder while climbing and looks back toward the cursor when it lands.
 
-Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 42 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
+Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 45 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
 
-For a local preview, run `node server.cjs` and open [The Little Climb](http://127.0.0.1:4173/adventure.html). Run the tests with `node --test`.
+For a local preview, run `node server.cjs` and open the [classic portfolio](http://127.0.0.1:4173/) or [The Little Climb](http://127.0.0.1:4173/adventure.html). After changing the classic project list, run `node build-adventure-data.cjs` to refresh the climb and `node --test` to check it.
 
 ## Company projects and credits
 

@@ -11,10 +11,10 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
+  <a class="skip" href="#company">Skip to projects</a>
   <header class="header wrap">
     <a class="brand" href="#" aria-label="Uri portfolio home"><span>URI PORTFOLIO</span></a>
-    <nav aria-label="Main navigation"><a class="climb-link" href="adventure.html">The little climb ↗</a><a class="climb-link" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer">AI learning ↗</a><a href="#company">Games <span>11</span></a><a href="#art">3D art <span>12</span></a><a class="contact-link" href="#contact">Let’s talk <span>↗</span></a></nav>
+    <nav aria-label="Main navigation"><a class="climb-link" href="adventure.html">The little climb ↗</a><a class="climb-link" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer">AI learning ↗</a><a href="#company">Projects <span>16</span></a><a href="#art">3D art <span>12</span></a><a class="contact-link" href="#contact">Let’s talk <span>↗</span></a></nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="intro">
@@ -23,11 +23,24 @@
         <p class="intro-line">I love games, and I love writing the code that brings them to life. I’m curious about what happens behind the screen: how a game feels, how its systems work, and how a small idea can grow into something people enjoy playing.</p>
         <p class="intro-line">I enjoy working with a team, sharing ideas, and solving problems together. I work hard, take responsibility for my work, and care about being someone my teammates can count on. I like learning from others and helping where I can.</p>
         <p class="intro-line">There’s always something new I want to explore, whether it’s game development, technology, AI, or an interesting algorithm. I learn by experimenting, asking questions, and building things myself. That curiosity keeps me coding and trying new ideas.</p>
-        <div class="hero-actions intro-line"><a class="ghost-button" href="#company">See the games <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-actions intro-line"><a class="ghost-button" href="#company">See my projects <span aria-hidden="true">↓</span></a></div>
       </div></div>
     </section>
     <section class="company wrap" id="company" aria-labelledby="company-heading">
-      <div class="section-heading"><div><p class="overline">PROFESSIONAL WORK</p><h2 id="company-heading">Company games<span> / 06</span></h2></div><p class="company-intro">Team-built games.<br>My work behind the scenes.</p></div>
+      <div class="section-heading"><div><p class="overline">PROFESSIONAL WORK</p><h2 id="company-heading">Games &amp; tools<span> / 07</span></h2></div><p class="company-intro">Games I’ve worked on.<br>Tools I’ve built.</p></div>
+      <article class="company-project" id="game-software-factory" data-climb-category="DEVELOPER TOOLS">
+        <div class="company-copy">
+          <p class="overline">DEVELOPER TOOLS</p>
+          <div class="company-title"><h3>Game Software Factory</h3></div>
+          <p class="company-platform">Hermes · Multi-agent system</p>
+          <p>I built a workflow in Hermes where AI agents turn a game idea into a playable Unity prototype. They test the core loop before adding art and sound. I approve the art direction and track each task on the factory floor.</p>
+          <div class="company-tech">Python · Unity · Blender · FFmpeg</div>
+          <a class="store-link" href="https://github.com/urikatzz/hermes-factory" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
+        <a class="factory-preview" href="assets/factory-floor.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the Hermes factory floor at full size in a new tab">
+          <img src="assets/factory-floor.jpg" width="1393" height="884" alt="The Hermes factory floor shows four agents working on code, level art, audio and playtesting beside their work orders." loading="lazy">
+        </a>
+      </article>
       <article class="company-project">
         <div class="company-copy"><p class="overline">MULTIPLAYER PUZZLE</p><div class="company-title"><img src="CV/images/blockyblock.png" alt="Blocky Block Worlds app icon" loading="lazy"><h3>Blocky Block Worlds</h3></div><p class="company-platform">Lootheads · iOS & Android</p><p>A multiplayer puzzle game where classic block gameplay meets real-time competition. Drag and place blocks, complete rows and columns, build satisfying combo chains, and keep the board open as you plan several moves ahead. Play relaxing solo sessions to chase a personal high score, or join live 1v1 matches against players around the world and outscore them before the match ends.</p><div class="company-tech">Unity 6 · C# · Go · Nakama · PostgreSQL · Redis · Docker</div><a class="store-link" href="https://play.google.com/store/apps/details?id=com.lootheads.blockyblockworlds&hl=he" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a class="store-link" href="https://apps.apple.com/us/app/blocky-block-worlds/id6790103652" target="_blank" rel="noopener noreferrer">App Store ↗</a></div>
         <div class="company-media phone-pair"><img src="CV/images/blockyblock-1.png" alt="Blocky Block Worlds planning phase with colorful puzzle pieces" loading="lazy"><img src="CV/images/blockyblock-2.png" alt="Additional Blocky Block Worlds gameplay screenshot" loading="lazy">
@@ -46,7 +59,7 @@
         <figure class="game-video"><figcaption>Watch Animals &amp; Coins</figcaption><video controls playsinline preload="none" poster="CV/videos/animals-coins.jpg" aria-label="Animals and Coins gameplay video"><source src="CV/videos/animals-coins.mp4" type="video/mp4">Your browser does not support video playback.</video></figure>
         </div>
       </article>
-      <article class="company-project bubble-project">
+      <article class="company-project bubble-project" data-climb-image="CV/images/bubble-shooter-gameplay.png">
         <div class="company-copy"><p class="overline">BUBBLE SHOOTER</p><div class="company-title"><h3>Bubble Shooter</h3></div><p class="company-platform">ALL IN VIEWS · Mobile</p><p>A colorful bubble shooter adventure with a hand-crafted map, satisfying match-and-pop levels, and daily rewards that keep the journey moving. Aim, clear groups of bubbles, unlock new challenges, and return each day for a fresh bonus.</p><div class="company-tech">Unity · C# · nodejs</div></div>
         <div class="company-media bubble-media"><img src="CV/images/bubble-shooter-map.png" alt="Bubble Shooter map with daily reward chest" loading="lazy"><img src="CV/images/bubble-shooter-gameplay.png" alt="Bubble Shooter level gameplay with animal bubbles" loading="lazy"></div>
       </article>
@@ -54,7 +67,7 @@
         <div class="company-copy"><p class="overline">MATCH PUZZLE</p><div class="company-title"><h3>Jelly Tap Blast</h3></div><p class="company-platform">ALL IN VIEWS · Mobile</p><p>A colorful match puzzle game built around quick taps, satisfying chain reactions, and bright jelly pieces. Match groups, trigger powerful clears, and work through compact levels that reward speed, planning, and a sharp eye for the next combo.</p><div class="company-tech">Unity · C# · nodejs</div></div>
         <div class="company-media jelly-media"><img src="CV/images/jelly-tap-blast-1.png" alt="Jelly Tap Blast match puzzle gameplay" loading="lazy"><img src="CV/images/jelly-tap-blast-2.png" alt="Jelly Tap Blast prize wheel screen" loading="lazy"></div>
       </article>
-      <article class="company-project web-project">
+      <article class="company-project web-project" data-climb-category="WEB &amp; MOBILE" data-climb-platform="Full Stack Developer · Jan 2017–Jul 2019" data-climb-description="Web and mobile projects for companies including Fattal, Sanofi, SQLink and Netafim. Built websites, mobile applications and backend services.">
         <div class="company-copy"><p class="overline">WEB &amp; MOBILE APPLICATIONS</p><div class="company-title"><h3>ZIGIT</h3></div><p>At ZIGIT, I worked on web and mobile projects for companies including <strong>Fattal</strong>, <strong>Sanofi</strong>, <strong>SQLink</strong> and <strong>Netafim</strong>.</p><ul><li>Built websites and mobile applications and backend services.</li></ul><div class="company-tech">.NET Core · ASP.NET · PHP · MSSQL · MySQL · Web SQL · Angular · AngularJS · Ionic · jQuery · CSS</div></div>
         <div class="company-media web-media"><img src="CV/images/zigit-mobile.png" alt="ZIGIT mobile website shown on a phone screen" loading="lazy"><img src="CV/images/netafim-mobile.png" alt="Netafim mobile application project shown on a phone screen" loading="lazy"></div>
       </article>

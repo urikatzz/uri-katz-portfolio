@@ -44,6 +44,9 @@
 .company-copy ul{padding-left:20px;margin-bottom:25px}
 .company-copy li{padding-left:4px;margin-bottom:12px}
 .company-tech{border-top:1px solid #40453d;padding-top:18px;color:#d9dfd2;font-size:13px;line-height:1.8}
+.factory-preview{display:block;cursor:zoom-in}
+.factory-preview img{height:auto;border-radius:8px}
+@media(max-width:650px){.company-intro{display:none}}
 .company-media{min-width:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px;background:#262e2c;border-radius:8px}
 .phone-pair img{width:calc(50% - 9px);height:auto;max-height:430px;object-fit:contain;border-radius:12px}
 .sort-art{background:#272e39;padding:35px}
@@ -88,6 +91,8 @@
 .contact-help{color:var(--muted);font-size:13px;margin:16px 0 0}
 @media(max-width:650px){.header{flex-wrap:wrap;gap:14px}.header nav{width:100%;flex-wrap:wrap;gap:6px 14px}.header nav a{display:inline-flex;align-items:center;min-height:44px}.header nav .contact-link{display:inline-flex;padding:6px 12px;border-color:var(--accent);color:var(--accent)}}
 
+/* Keep the full-width header and hero backgrounds from widening the project list. */
+html,body{overflow-x:clip}
 /* ---- Visual polish ---- */
 body{background:radial-gradient(900px 520px at 88% -60px,rgba(246,162,75,.14),transparent 70%),radial-gradient(700px 500px at -10% 30%,rgba(79,152,148,.09),transparent 70%),var(--bg);background-repeat:no-repeat}
 .header{position:sticky;top:0;z-index:20}
@@ -99,6 +104,16 @@ body{background:radial-gradient(900px 520px at 88% -60px,rgba(246,162,75,.14),tr
 .header nav .climb-link:hover{background:rgba(246,162,75,.22);border-color:var(--accent);transform:translateY(-1px)}
 .header nav .contact-link{transition:background .2s,border-color .2s,transform .2s}
 .header nav .contact-link:hover{background:rgba(246,162,75,.12);border-color:var(--accent);transform:translateY(-1px)}
+@media(min-width:651px) and (max-width:960px){
+  .brand{font-size:14px}
+  .header nav{gap:1.8vw;font-size:13px}
+  .header nav .climb-link,.header nav .contact-link{padding-inline:10px}
+  .header nav span{display:none}
+}
+@media(min-width:701px){
+  .company{scroll-margin-top:24px}
+  #game-software-factory:target{scroll-margin-top:100px;transform:none}
+}
 .hero{padding-top:88px;padding-bottom:20px}
 .hero:has(.hero-personal){position:relative;isolation:isolate}
 .hero:has(.hero-personal)::before{content:"";position:absolute;z-index:-1;inset:35px -48px 0;border-radius:18px;background:linear-gradient(90deg,rgba(17,19,18,.76) 0%,rgba(17,19,18,.6) 36%,rgba(17,19,18,.12) 72%,rgba(17,19,18,0) 100%),url("assets/hero-world.png") 58% center/cover no-repeat}

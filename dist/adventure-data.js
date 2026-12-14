@@ -70,6 +70,27 @@ export const games = [
     "category": "PERSONAL GAME"
   },
   {
+    "title": "ZIGIT",
+    "platform": "Full Stack Developer · Jan 2017–Jul 2019",
+    "image": "CV/images/zigit-mobile.png",
+    "description": "Web and mobile projects for companies including Fattal, Sanofi, SQLink and Netafim. Built websites, mobile applications and backend services.",
+    "category": "WEB & MOBILE"
+  },
+  {
+    "title": "Jelly Tap Blast",
+    "platform": "ALL IN VIEWS · Mobile",
+    "image": "CV/images/jelly-tap-blast-1.png",
+    "description": "A colorful match puzzle game built around quick taps, satisfying chain reactions, and bright jelly pieces. Match groups, trigger powerful clears, and work through compact levels that reward speed, planning, and a sharp eye for the next combo.",
+    "category": "COMPANY GAME"
+  },
+  {
+    "title": "Bubble Shooter",
+    "platform": "ALL IN VIEWS · Mobile",
+    "image": "CV/images/bubble-shooter-gameplay.png",
+    "description": "A colorful bubble shooter adventure with a hand-crafted map, satisfying match-and-pop levels, and daily rewards that keep the journey moving. Aim, clear groups of bubbles, unlock new challenges, and return each day for a fresh bonus.",
+    "category": "COMPANY GAME"
+  },
+  {
     "title": "Animals & Coins",
     "platform": "InnPlay Labs · iOS & Android",
     "image": "CV/images/animals-coins-icon.png",
@@ -84,27 +105,6 @@ export const games = [
         "https://apps.apple.com/il/app/animals-coins-adventure-game/id1492722342"
       ]
     ],
-    "category": "COMPANY GAME"
-  },
-  {
-    "title": "Bubble Shooter",
-    "platform": "ALL IN VIEWS · Mobile",
-    "image": "CV/images/bubble-shooter-gameplay.png",
-    "description": "A colorful bubble shooter adventure with a hand-crafted map, satisfying match-and-pop levels, and daily rewards that keep the journey moving.",
-    "category": "COMPANY GAME"
-  },
-  {
-    "title": "ZIGIT",
-    "platform": "Full Stack Developer · Jan 2017–Jul 2019",
-    "image": "CV/images/zigit-mobile.png",
-    "description": "Web and mobile projects for companies including Fattal, Sanofi, SQLink and Netafim. Built websites, mobile applications and backend services.",
-    "category": "WEB & MOBILE"
-  },
-  {
-    "title": "Jelly Tap Blast",
-    "platform": "ALL IN VIEWS · Mobile",
-    "image": "CV/images/jelly-tap-blast-1.png",
-    "description": "A colorful match puzzle game built around quick taps, satisfying chain reactions, and bright jelly pieces.",
     "category": "COMPANY GAME"
   },
   {
@@ -141,4 +141,17 @@ export const games = [
     ],
     "category": "COMPANY GAME"
   },
+  {
+    "title": "Game Software Factory",
+    "platform": "Hermes · Multi-agent system",
+    "image": "assets/factory-floor.jpg",
+    "description": "I built a workflow in Hermes where AI agents turn a game idea into a playable Unity prototype. They test the core loop before adding art and sound. I approve the art direction and track each task on the factory floor.",
+    "links": [
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/hermes-factory"
+      ]
+    ],
+    "category": "DEVELOPER TOOLS"
+  }
 ];

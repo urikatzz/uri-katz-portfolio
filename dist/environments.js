@@ -14,7 +14,8 @@ export const environments = [
   { name: 'CRYSTAL BAY', scene: 'coast', sky: ['#363e87','#20bfcb'], ground: 0x74c2b0, light: 3.0, moon: true },
   { name: 'GOLDEN GROVE', scene: 'forest', sky: ['#7d3741','#ffcb56'], ground: 0xb1b747, light: 3.3, weather: 'leaves' },
   { name: 'FIRST LIGHT', scene: 'dawn', sky: ['#23274b','#af7690'], ground: 0x99b14b, light: 3.0, moon: true, weather: 'stars' },
-  { name: 'SUNRISE SUMMIT', scene: 'dawn', sky: ['#4275aa','#ffbd66'], ground: 0x9dc656, light: 3.7, sun: true }
+  { name: 'SUNRISE SUMMIT', scene: 'dawn', sky: ['#4275aa','#ffbd66'], ground: 0x9dc656, light: 3.7, sun: true },
+  { name: 'ORBITAL WORKSHOP', scene: 'space', sky: ['#0a1838','#226c82'], ground: 0x779e84, light: 3.1, weather: 'stars' }
 ];
 
 function random(n) {
