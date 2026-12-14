@@ -15,6 +15,8 @@ The portfolio has two connected experiences:
 
 Climb with **↑ / ↓**, **W / S**, the on-screen arrows, a mouse wheel or a trackpad. On a touchscreen, swipe up or down. Choose a trail dot to visit a project directly. Longer jumps use a short fade, and reduced motion skips the animations.
 
+On each island, the fox turns its head to follow your mouse. It faces the ladder while climbing and looks back toward the cursor when it lands.
+
 Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 42 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
 
 For a local preview, run `node server.cjs` and open [The Little Climb](http://127.0.0.1:4173/adventure.html). Run the tests with `node --test`.

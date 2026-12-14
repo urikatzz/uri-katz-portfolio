@@ -233,6 +233,27 @@ function startWorld(T) {
   const center = new T.Vector3();
   const size = new T.Vector3();
   const bounds = new T.Box3();
+  const mouse = new T.Vector2();
+  const gaze = new T.Vector2();
+  let hasMouse = false, viewport;
+  window.addEventListener('pointermove', event => {
+    hasMouse = event.pointerType === 'mouse';
+    if (hasMouse) mouse.set(event.clientX, event.clientY);
+  });
+  function releaseMouse() { hasMouse = false; }
+  document.documentElement.addEventListener('pointerleave', releaseMouse);
+  window.addEventListener('blur', releaseMouse);
+
+  function cursorOffset() {
+    if (!hasMouse || !lastTime || !viewport.height || reduced.matches || imageViewer.open) return null;
+    // Use the last rendered pose so a stationary pointer stays meaningful
+    // when the camera follows the fox to the other side of the ladder.
+    center.setFromMatrixPosition(fox.head.matrixWorld).project(camera);
+    const x = viewport.left + (center.x+1)*viewport.width/2;
+    const y = viewport.top + (1-center.y)*viewport.height/2;
+    return gaze.set(mouse.x-x, y-mouse.y).multiplyScalar((camera.top-camera.bottom)/viewport.height);
+  }
+
   function positionButton(art) {
     bounds.setFromObject(art);
     bounds.getCenter(center).project(camera);
@@ -246,6 +267,7 @@ function startWorld(T) {
   }
 
   function resize() {
+    viewport = host.getBoundingClientRect();
     const width = Math.max(1,host.clientWidth);
     const height = Math.max(1,host.clientHeight);
     const stacked = host.offsetLeft === 0;
@@ -268,8 +290,8 @@ function startWorld(T) {
     frameId = null;
     if (paused) return;
     const dt = Math.min((time-lastTime)/1000,.05);
+    const {height,moving} = motion.update(dt,time,cursorOffset());
     lastTime = time;
-    const {height,moving} = motion.update(dt,time);
     const position = height/step;
     const side = -Math.cos(position*Math.PI);
     const lookY = height + 1.53;

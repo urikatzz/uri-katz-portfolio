@@ -14,7 +14,8 @@ export function createFoxMotion(T, rig, reduced) {
   const {root,body,head,tail,paws,eyes=[],ears=[],setBlink,setSit,sitDrop=0}=rig;
   let height=0,target=0,speed=0,engage=0,arrival=1;
   const eyeY=eyes.map(e=>e.scale.y);
-  let blinkIn=2,blink=0,flickIn=4,flick=1,flickEar=0,lookIn=3,lookTarget=0,look=0;
+  let blinkIn=2,blink=0,flickIn=4,flick=1,flickEar=0;
+  let lookIn=3,glance=0,yaw=0,pitch=0;
   const local=new T.Vector3(),stance=new T.Vector3();
   function settle() {
     height = target;
@@ -29,11 +30,11 @@ export function createFoxMotion(T, rig, reduced) {
       if (jump) settle();
       return jump;
     },
-    update(dt,time){
+    update(dt,time,cursor){
       const seconds=time*.001;
       if(reduced.matches) {
         settle();
-        blink = look = lookTarget = 0;
+        blink = yaw = pitch = glance = 0;
         flick = 1;
       }
       else {
@@ -54,9 +55,23 @@ export function createFoxMotion(T, rig, reduced) {
         if(blink>0){blink+=dt/.14;if(blink>=1)blink=0;}
         flickIn-=dt;if(flickIn<0){flickIn=3+Math.random()*5;flick=0;flickEar=Math.random()<.5?0:1;}
         if(flick<1)flick=Math.min(1,flick+dt/.45);
-        // Now and then glance to one side, then look back.
-        lookIn-=dt;if(lookIn<0){lookIn=3.5+Math.random()*5;lookTarget=lookTarget===0?(Math.random()<.5?-1:1)*(.3+Math.random()*.2):0;}
-        look+=(lookTarget-look)*Math.min(1,dt*2.2);
+        // Suspend idle glances while tracking. Soft limits keep the fox
+        // looking toward the pointer without turning its back at the edges.
+        if(cursor){
+          glance=0;
+          lookIn=3;
+        }else{
+          lookIn-=dt;
+          if(lookIn<0){
+            lookIn=3.5+Math.random()*5;
+            glance=glance===0 ? (Math.random()<.5 ? -1 : 1)*(.3+Math.random()*.2) : 0;
+          }
+        }
+        const turn=cursor ? .76*Math.tanh(cursor.x/3.1) : glance;
+        const nod=cursor ? -.45*Math.tanh(cursor.y/2.5) : 0;
+        const response=cursor ? 10 : (glance ? 2.2 : 6);
+        yaw=T.MathUtils.damp(yaw,turn,response,dt);
+        pitch=T.MathUtils.damp(pitch,nod,response,dt);
       }
       const closed=blink>0?Math.min(1,Math.sin(blink*Math.PI)*1.3):0;
       if(setBlink)setBlink(closed);else eyes.forEach((e,i)=>{e.scale.y=eyeY[i]*(1-.93*closed);});
@@ -66,26 +81,39 @@ export function createFoxMotion(T, rig, reduced) {
       // Land inside the alternating island footprint, not beside the ladder.
       const islandSide=Math.round(height/6)%2===0?-1:1;
       const transfer=Math.sin(grip*Math.PI);
-      root.position.set(islandSide*1.22*(1-grip)+Math.sin(stride)*.025*energy,height+.12*grip+transfer*.07,1.28+.22*grip);
+      root.position.set(islandSide*1.16*(1-grip)+Math.sin(stride)*.025*energy,height+.12*grip+transfer*.07,1.59+.045*grip);
       if(setSit)setSit(1-grip,root.position);
       // Idle weight shift: the body drifts over one leg and the hips tilt (loaded hip rises), then back the other way.
       const sway=reduced.matches?0:Math.sin(seconds*.55)*(1-grip);
-      body.rotation.set(0,Math.PI*grip,Math.sin(stride)*.045*energy+sway*.03+.012*(1-grip));
+      // Lean back just enough to keep the nose clear of passing rungs.
+      body.rotation.set(.124*grip,Math.PI*grip,Math.sin(stride)*.045*energy+sway*.03+.012*(1-grip));
       body.position.x=sway*.03;
       // Idle body offset raises the hips into the standing pose and eases back to the ladder stance.
       body.position.y=(reduced.matches?0:Math.sin(seconds*2)*.018*(1-grip)-Math.sin(Math.PI*arrival)*.05)-sitDrop*(1-grip);
       body.position.z=-.018*Math.cos(stride*2)*energy;
-      head.rotation.set(-.16*(1-grip)-Math.sign(speed)*.12*grip,Math.sin(stride)*.06*energy+(.08+look)*(1-grip),(reduced.matches?0:Math.sin(seconds*1.5)*.04*(1-grip))+look*.12*(1-grip));
-      tail.rotation.y=-.38*(1-grip);
-      tail.rotation.x=reduced.matches?0:Math.sin(seconds*2.8-stride*.3)*(.1+.12*energy)+Math.sin(seconds*16)*.16*(1-arrival)*(1-grip);
-      tail.rotation.z=-.85+Math.sin(stride-.6)*.1*energy+(reduced.matches?0:(Math.sin(seconds*1.3)*.07+Math.sin(seconds*.37)*.05)*(1-grip));
+      const tilt=reduced.matches?0:Math.sin(seconds*1.5)*.035+yaw*.065;
+      head.rotation.set(
+        (pitch-.2)*(1-grip)-Math.sign(speed)*.12*grip,
+        (.09+yaw)*(1-grip)+Math.sin(stride)*.06*energy,
+        tilt*(1-grip),'YXZ'
+      );
+      // Curl the plume toward the ladder at rest, keeping the project art
+      // clear on either side. Sweep behind the hips while climbing.
+      const wag=reduced.matches?0:Math.sin(seconds*2.8-stride*.3)*(.07+.08*energy);
+      tail.rotation.y=islandSide*1.67*(1-grip)-grip+wag;
+      tail.rotation.x=reduced.matches?0:Math.sin(seconds*1.3)*.065+Math.sin(seconds*16)*.13*(1-arrival)*(1-grip)-.28*grip;
+      tail.rotation.z=Math.sin(stride-.6)*.1*energy;
       root.updateMatrixWorld(true);
       paws.forEach(limb=>{
         const parity=(limb.side<0?0:1)^(limb.upper?0:1);
         const contact=rungContact(height,limb.upper?1.37:.55,parity);
         // The hand/foot stays planted in world space while the torso rises. The wrist sits just below the rung so the
         // palm wraps it; the ankle sits above it so the ball of the foot lands on it.
-        local.set(-limb.side*(limb.upper?.28:.21),contact.y+(limb.upper?-.08:.13),(limb.upper?1.04:1.1)+contact.lift*.17);
+        local.set(
+          -limb.side*(limb.upper ? .28 : .21),
+          contact.y+(limb.upper ? -.06 : .185),
+          (limb.upper ? 1.08 : 1.17)+contact.lift*.17
+        );
         body.worldToLocal(local);
         stance.copy(limb.rest);
         if(limb.upper){
