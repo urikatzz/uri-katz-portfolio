@@ -3,32 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e9e9db">
+  <meta name="theme-color" content="#071c2b">
   <meta name="description" content="A little fox. A ladder of worlds. Explore Uri Katz’s games in an interactive 3D portfolio.">
   <title>The Little Climb — Uri Katz</title>
+  <link rel="preload" href="assets/climb-forest.jpg" as="image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900;1000&amp;display=swap">
   <link rel="stylesheet" href="adventure.css">
-  <script type="module" src="adventure.js?v=20260919-2"></script>
+  <script type="module" src="adventure.js"></script>
   <script type="module" src="adventure-polish.js"></script>
 </head>
 <body>
-  <header><a class="wordmark" href="index.html">URI KATZ<span>GAMES & LITTLE WORLDS</span></a><a class="back" href="index.html">Classic portfolio ↗</a></header>
-  <main>
-    <div id="world" role="img" aria-label="An orthographic woodland world. An orange fox climbs a ladder between floating game islands."></div>
-    <p id="scene-status" role="status">Growing a little world…</p>
-    <div id="island-cards" aria-label="Island game boards"></div>
-    <p id="current-game" class="sr-only" aria-live="polite"></p>
-    <aside class="coin-quest" id="coin-quest" hidden aria-label="Coin collection challenge">
-      <span class="quest-label">THE GOLDEN TRAIL</span>
-      <div class="coin-score"><span class="coin-icon" aria-hidden="true">✦</span><strong id="coin-count">0</strong><span id="coin-total">/ 30</span></div>
-      <div class="coin-meter" aria-hidden="true"><span id="coin-fill"></span></div>
-      <p id="coin-message" role="status">Collect every coin on your way up.</p>
-      <button id="coin-replay" type="button" hidden>Climb again ↻</button>
+  <header>
+    <a class="wordmark" href="index.html">URI KATZ</a>
+    <h1>The Little Climb</h1>
+    <aside id="coin-quest" class="coin-quest" aria-label="Coin collection" hidden>
+      <button id="coin-replay" type="button" aria-label="Climb again" hidden>
+        <span>Climb again</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6m-2-12v6h6"/></svg>
+      </button>
+      <div class="coin-score" title="Collect every coin on your way up">
+        <span class="coin-icon" aria-hidden="true">✦</span>
+        <strong id="coin-count">0</strong><span id="coin-total"></span>
+        <div class="coin-meter" aria-hidden="true"><span id="coin-fill"></span></div>
+      </div>
+      <p class="sr-only" id="coin-message" role="status">Collect every coin on your way up.</p>
     </aside>
-    <nav class="trail" aria-label="Choose a game"><span class="eyebrow">THE TRAIL</span><div id="stops"></div></nav>
-    <div class="controls"><button id="down" aria-label="Climb down to the previous game">↓</button><div><span id="progress">01 / 15</span><small>↑ ↓ · W / S · scroll to climb</small></div><button id="up" aria-label="Climb up to the next game">↑</button></div>
-    <span class="world-label"><span id="environment-name">CONSTELLATION SKY</span> / <span id="altitude">00</span> M</span>
+    <a class="back" href="index.html" aria-label="Classic portfolio"><span>Classic </span>portfolio
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+    </a>
+  </header>
+  <main>
+    <div id="world" role="group" aria-label="An orange fox climbs a ladder between floating game islands.">
+      <button type="button" class="board-image" hidden><img alt=""></button>
+      <p id="scene-status" role="status">Growing a little world…</p>
+    </div>
+    <section id="island-cards" aria-label="Featured project">
+      <article class="island-card active">
+        <p class="board-top"><span id="progress"></span><span id="category"></span></p>
+        <h2 id="game-title"></h2>
+        <p class="board-description"></p>
+        <div class="board-links"></div>
+        <p id="platform"></p>
+      </article>
+    </section>
+    <p id="current-game" class="sr-only" aria-live="polite"></p>
+    <nav class="trail" aria-label="Choose a game">
+      <div class="controls">
+        <button id="down" type="button" aria-label="Climb down to the previous game" aria-keyshortcuts="ArrowDown S">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg>
+        </button>
+        <button id="up" type="button" aria-label="Climb up to the next game" aria-keyshortcuts="ArrowUp W">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg>
+        </button>
+        <small title="Use the up and down arrows or W and S to climb">Scroll to climb</small>
+      </div>
+      <div id="stops"></div>
+    </nav>
+    <div class="world-label"><span id="environment-name"></span><span id="altitude"></span></div>
   </main>
-  <footer><span>A SMALL ADVENTURE BY URI KATZ</span><span>TAKE YOUR TIME. ENJOY THE CLIMB.</span></footer>
-  <noscript><p class="no-script">Enable JavaScript to explore, or <a href="index.html">visit the classic portfolio</a>.</p></noscript>
+  <dialog class="image-viewer" aria-label="Project image">
+    <button type="button" aria-label="Close image" autofocus>×</button>
+    <img alt="">
+  </dialog>
+  <noscript><p>Enable JavaScript to explore, or <a href="index.html">visit the classic portfolio</a>.</p></noscript>
 </body>
 </html>

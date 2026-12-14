@@ -1,87 +1,77 @@
 import { createFoxMotion } from './fox-motion.js';
 import { createAssets } from './world-assets.js';
 import { games as catalog } from './adventure-data.js';
-import { createEnvironment } from './environments.js';
+import { createEnvironment, environments } from './environments.js';
 import { createCoinTrail } from './coin-trail.js';
 
 const $ = id => document.getElementById(id);
-const imageViewer = document.createElement('dialog');
-imageViewer.className = 'image-viewer';
-imageViewer.setAttribute('aria-label', 'Project image');
-const closeImage = document.createElement('button');
-closeImage.type = 'button';
-closeImage.textContent = 'Close ×';
-const enlargedImage = document.createElement('img');
-imageViewer.append(closeImage, enlargedImage);
-document.body.append(imageViewer);
-closeImage.addEventListener('click', () => imageViewer.close());
-imageViewer.addEventListener('click', event => { if (event.target === imageViewer) imageViewer.close(); });
+const imageViewer = document.querySelector('.image-viewer');
+const imageButton = document.querySelector('.board-image');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const step = 6;
 let selected = 0;
 let moveScene = () => {};
 const visited = new Set([0]);
-const flocking = catalog.find(game => game.title === 'Flocking Simulation');
 const games = [...catalog];
 const featuredOrder = ['Flocking Simulation', 'ZIGIT', 'Jelly Tap Blast', 'Bubble Shooter', 'Animals & Coins'];
 const featuredGames = featuredOrder.map(title => games.find(game => game.title === title)).filter(Boolean);
 const firstFeaturedIndex = Math.min(...featuredGames.map(game => games.indexOf(game)));
 for (const game of featuredGames) games.splice(games.indexOf(game), 1);
 games.splice(firstFeaturedIndex, 0, ...featuredGames);
-const cards = games.map((game, i) => {
-  const card = document.createElement('article');
-  card.className = 'island-card';
-  card.setAttribute('aria-label', game.title);
-  const top = document.createElement('div'); top.className = 'board-top';
-  top.textContent = `${String(i + 1).padStart(2, '0')} / ${game.category}`;
-  const image = document.createElement('img'); image.src = game.image; image.alt = `${game.title} artwork`;
-  const imageButton = document.createElement('button');
-  imageButton.type = 'button';
-  imageButton.className = 'board-image';
-  imageButton.setAttribute('aria-label', `Enlarge ${game.title} image`);
-  imageButton.append(image);
-  const classifyImage = () => imageButton.classList.toggle('portrait', image.naturalHeight > image.naturalWidth * 1.2);
-  image.addEventListener('load', classifyImage);
-  if (image.complete) classifyImage();
-  imageButton.addEventListener('click', () => {
-    enlargedImage.src = image.src;
-    enlargedImage.alt = image.alt;
-    imageViewer.showModal();
-  });
-  const copy = document.createElement('div'); copy.className = 'board-copy';
-  const platform = document.createElement('p'); platform.className = 'eyebrow'; platform.textContent = game.platform;
-  const title = document.createElement('h2'); title.textContent = game.title;
-  const description = document.createElement('p'); description.className = 'board-description';
-  description.textContent = game.description.split(/(?<=\.)\s/)[0];
-  const links = document.createElement('div'); links.className = 'board-links';
-  (game.links || []).forEach(([label, url]) => {
-    const a = document.createElement('a'); a.textContent = `${label} ↗`; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a);
-  });
-  copy.append(platform, title, description, links);
-  card.append(top);
-  if (game.title !== 'ZIGIT') card.append(imageButton);
-  card.append(copy);
-  $('island-cards').append(card); return card;
+
+imageViewer.querySelector('button').addEventListener('click', () => imageViewer.close());
+imageViewer.addEventListener('click', event => { if (event.target === imageViewer) imageViewer.close(); });
+imageButton.addEventListener('click', () => {
+  const game = games[selected];
+  const enlarged = imageViewer.querySelector('img');
+  enlarged.src = game.image;
+  enlarged.alt = `${game.title} artwork`;
+  imageViewer.showModal();
 });
+
+function showProject(game) {
+  const title = $('game-title');
+  title.textContent = game.title;
+  title.classList.toggle('long-title', game.title.length > 18);
+  $('category').textContent = game.category;
+  const description = game.description.split(/(?<=\.)\s/)[0];
+  document.querySelector('.board-description').textContent = description;
+  $('platform').textContent = game.platform;
+  $('platform').hidden = description.toLowerCase().includes(game.platform.toLowerCase());
+  const links = document.querySelector('.board-links');
+  links.replaceChildren();
+  for (const [label,url] of game.links || []) {
+    const link = document.createElement('a');
+    link.textContent = `${label} ↗`;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    links.append(link);
+  }
+  imageButton.setAttribute('aria-label', `Enlarge ${game.title} image`);
+  imageButton.querySelector('img').src = game.image;
+}
 const buttons = games.map((game, i) => {
   const button = document.createElement('button');
   button.title = `${i + 1}. ${game.title}`;
   button.setAttribute('aria-label', `Climb to ${game.title}`);
-  button.addEventListener('click', () => select(i));
+  button.addEventListener('click', () => select(i, 'trail'));
   $('stops').append(button);
   return button;
 });
-function select(index) {
-  selected = Math.max(0, Math.min(games.length - 1, index));
+function select(index, via='climb') {
+  if (index < 0 || index >= games.length) return;
+  selected = index;
   visited.add(selected);
   const game = games[selected];
   $('current-game').textContent = `${selected + 1} of ${games.length}: ${game.title}`;
-  cards.forEach((card, i) => {card.classList.toggle('active', i === selected); card.inert = i !== selected;});
+  showProject(game);
   $('progress').textContent = `${String(selected + 1).padStart(2, '0')} / ${games.length}`;
-  $('altitude').textContent = String(selected * 6).padStart(2, '0');
+  $('altitude').textContent = `${String(selected * step).padStart(2, '0')} M`;
   $('down').disabled = selected === 0;
   $('up').disabled = selected === games.length - 1;
   buttons.forEach((b, i) => { b.setAttribute('aria-current', String(i === selected)); b.classList.toggle('visited', visited.has(i) && i !== selected); });
-  moveScene(selected);
+  moveScene(selected, via);
 }
 $('up').addEventListener('click', () => select(selected + 1));
 $('down').addEventListener('click', () => select(selected - 1));
@@ -91,7 +81,7 @@ const playArea = document.querySelector('main');
 playArea.addEventListener('pointerdown', event => {
   if (event.pointerType !== 'touch') return;
   if (!event.isPrimary) { swipe = null; return; }
-  if (event.target.closest('a, button, .trail, .coin-quest')) return;
+  if (event.target.closest('a, .trail, .coin-quest')) return;
   swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
 });
 playArea.addEventListener('pointerup', event => {
@@ -104,7 +94,7 @@ playArea.addEventListener('pointercancel', () => { swipe = null; });
 const touchControls = matchMedia('(pointer: coarse)');
 const narrowScreen = matchMedia('(max-width:700px)');
 function updateControlHint() {
-  document.querySelector('.controls small').textContent = touchControls.matches || narrowScreen.matches ? 'Swipe up / down or tap arrows' : '↑ ↓ · W / S · scroll to climb';
+  document.querySelector('.controls small').textContent = touchControls.matches || narrowScreen.matches ? 'Swipe to climb' : 'Scroll to climb';
 }
 touchControls.addEventListener('change', updateControlHint);
 narrowScreen.addEventListener('change', updateControlHint);
@@ -136,152 +126,194 @@ window.addEventListener('wheel', event => {
   wheelTotal += event.deltaY;
   if (Math.abs(wheelTotal) < 42) return;
   wheelTotal = 0;
-  const next = selected + direction;
-  if (next === selected) return;
   event.preventDefault();
   wheelLock = true;
   wheelDirection = direction;
-  select(next);
+  select(selected + direction);
   window.clearTimeout(wheelTimer);
   wheelTimer = window.setTimeout(() => { wheelLock = false; }, 420);
 }, { passive: false });
 select(0);
 
 try {
-  const THREE = await import('./vendor/three.module.js');
-  const { CSS3DRenderer, CSS3DObject } = await import('./vendor/CSS3DRenderer.js');
-  startWorld(THREE, CSS3DRenderer, CSS3DObject);
+  startWorld(await import('./vendor/three.module.js'));
 } catch (error) {
-  console.error('The woodland could not start:', error);
-  document.body.classList.add('world-failed');
-  $('scene-status').textContent = 'The 3D woodland is unavailable here. You can still explore every game with the arrows below.';
+  console.warn('3D woodland unavailable', error);
+  showFallback();
 }
 
-function startWorld(T, CSS3DRenderer, CSS3DObject) {
+function showFallback() {
+  document.body.classList.remove('world-ready');
+  document.body.classList.add('world-failed');
+  $('scene-status').textContent = '3D view unavailable. Explore the projects with the arrows.';
+  $('coin-quest').hidden = true;
+  imageButton.removeAttribute('style');
+  imageButton.hidden = false;
+}
+
+function startWorld(T) {
   const host = $('world');
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, touchControls.matches ? 1.35 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, touchControls.matches ? 1.65 : 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.setClearColor(0xeeeeE3, 0);
+  renderer.shadowMap.type = T.PCFShadowMap;
   host.append(renderer.domElement);
-  renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('scene-status').textContent = 'The woodland paused. Reload to restore 3D, or keep exploring with the arrows.'; });
+
+  // Only animate continuously when motion is enabled. Resizes, navigation and
+  // late-loading artwork can each request a single frame for a still scene.
+  let lastTime = 0, paused = false, frameId = null;
+  function requestFrame() {
+    if (!paused && frameId === null) frameId = requestAnimationFrame(frame);
+  }
+
   const scene = new T.Scene();
-  const environment = createEnvironment(document.querySelector('main'), reduced);
-  const boardScene = new T.Scene();
-  const boardRenderer = new CSS3DRenderer({element: $('island-cards')});
-  const boards = [];
-  scene.fog = new T.Fog(0xeeeee3, 38, 85);
-  scene.add(new T.HemisphereLight(0xdbeaf3, 0x52634c, 1.65));
-  const sun = new T.DirectionalLight(0xffe9c5, 3.1); sun.position.set(-8, 16, 12); scene.add(sun);
+  scene.fog = new T.Fog(0x173847,17.8,24);
+  const environment = createEnvironment(playArea, reduced, requestFrame);
+  const camera = new T.OrthographicCamera(-6,6,4,-4,.1,70);
+  const sun = new T.DirectionalLight(0xffe0ad,3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(innerWidth < 700 ? 1024 : 2048, innerWidth < 700 ? 1024 : 2048);
-  Object.assign(sun.shadow.camera,{left:-8,right:8,top:11,bottom:-9,near:1,far:48});
-  sun.shadow.normalBias = .035; sun.shadow.bias = -.00015;
-  scene.add(sun.target);
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.radius = 4.5;
+  sun.shadow.intensity = .62;
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:32});
+  sun.shadow.normalBias = .018;
+  sun.shadow.bias = -.00015;
+  const rim = new T.DirectionalLight(0x7bdfff,4.2);
+  rim.position.set(-7.5,3,-5);
+  const lanternLight = new T.PointLight(0xffa22e,2.25,4.6,1.7);
+  scene.add(new T.HemisphereLight(0xcde6ff,0x998577,1.84),sun,sun.target,rim,lanternLight);
+
   const assets = createAssets(T);
-  const fill = new T.DirectionalLight(0xd5e9e5, 1.2); fill.position.set(9, 5, -10); scene.add(fill);
-  const camera = new T.OrthographicCamera(-12, 12, 10, -10, .1, 150);
-  const mats = {};
-  function material(color) { return mats[color] ||= new T.MeshStandardMaterial({color, roughness:1, flatShading:true}); }
-  function mesh(geometry, color, x, y, z, parent = scene) {
-    const object = new T.Mesh(geometry, material(color)); object.position.set(x,y,z); parent.add(object); return object;
-  }
-  function box(w,h,d,c,x,y,z,p) { return mesh(new T.BoxGeometry(w,h,d),c,x,y,z,p); }
-  function cone(r,h,c,x,y,z,p,vertices=5) { return mesh(new T.ConeGeometry(r,h,vertices),c,x,y,z,p); }
-  const step = 6;
-  const colors = [0x9cab82,0x8ea98b,0xaeb389,0x88a9a0,0xab9f8a,0x969db0,0x95a77d,0xb0a083,0x9bab8b,0x96a697,0xacad87].reverse();
-  const islands = [];
-  for (let i=0;i<games.length;i++) {
-    const g = new T.Group(); g.position.set(0,i*step,0); scene.add(g); islands.push(g);
+  const islands = games.map((game,i) => {
+    const group = new T.Group();
     const side = i%2 === 0 ? -1 : 1;
-    const cx = side*2.1;
-    assets.island(g,cx,i,colors[i]);
-    // Each HTML board has an actual world transform, carried by its own island.
-    const board = new CSS3DObject(cards[i]);
-    board.position.set(cx+side*.65, i*step+3.2, .6);
-    board.scale.setScalar(.0098);
-    board.rotation.set(-.035, Math.atan2(9,13)-side*.16, -side*.045);
-    boardScene.add(board); boards.push(board);
-    for (const offset of [-.85,.85]) {
-      box(.15,2.2,.16,0x806047,cx+side*.65+offset,1.1,.6-offset*.69,g);
-      box(.24,.12,.26,0xa8895e,cx+side*.65+offset,.08,.6-offset*.69,g);
-    }
-    // Ladders remain aligned so the fox can climb continuously in either direction.
-    if(i<games.length-1) assets.ladder(g,step);
-    assets.lantern(g,.85,1.1);
-  }
-  const foxRig = assets.fox(scene);
-  const foxMotion = createFoxMotion(T, foxRig, reduced);
-  const coinTrail = createCoinTrail(T, scene, games.length, step, reduced);
+    group.position.y = i*step;
+    scene.add(group);
+    const land = new T.Group();
+    group.add(land);
+    assets.island(land,side*1.28,i,environments[i].ground);
+    if (i < games.length-1) assets.ladder(group,step);
+    assets.lantern(land,-side*.98,.48);
+    const island = {group,land};
+    // Only load art when its island approaches the camera.
+    island.loadArt = () => {
+      const image = new Image();
+      image.onload = () => {
+        island.art = assets.sign(land, side, new T.Texture(image));
+        requestFrame();
+      };
+      image.src = game.image;
+      island.loadArt = null;
+    };
+    return island;
+  });
+  const fox = assets.fox(scene);
+  const motes = assets.fireflies(scene);
+  const motion = createFoxMotion(T,fox,reduced);
+  const coins = createCoinTrail(T,scene,games.length,step,reduced);
   $('coin-replay').addEventListener('click', () => {
-    coinTrail.restart();
-    select(0);
+    coins.restart();
+    select(0, 'replay');
+    // Reset the swept route even if the next move arrives before a paint.
+    coins.update(0, 0, 0);
     $('up').focus();
   });
-  // CSS3D boards and WebGL do not share a depth buffer. Composite the fox
-  // above the boards using the same camera, while retaining its ground shadow.
-  foxRig.root.traverse(object => object.layers.enable(1));
-  scene.traverse(object => { if(object.isLight) object.layers.enable(1); });
-  const foxRenderer = new T.WebGLRenderer({ antialias:true, alpha:true });
-  foxRenderer.setPixelRatio(renderer.getPixelRatio());
-  foxRenderer.outputColorSpace = renderer.outputColorSpace;
-  foxRenderer.toneMapping = renderer.toneMapping;
-  foxRenderer.toneMappingExposure = renderer.toneMappingExposure;
-  foxRenderer.setClearColor(0x000000,0);
-  const foxLayer = document.createElement('div');
-  foxLayer.id='fox-foreground';
-  foxLayer.setAttribute('aria-hidden','true');
-  foxLayer.append(foxRenderer.domElement);
-  host.parentElement.append(foxLayer);
-  // Quiet drifting motes give the paper-colored atmosphere a little depth.
-  const points=[];for(let i=0;i<100;i++)points.push(Math.sin(i*37)*8,Math.sin(i*13)*5,Math.cos(i*19)*5);
-  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
-  const motes=new T.Points(geometry,new T.PointsMaterial({color:0xc0a776,size:.045,transparent:true,opacity:.5}));scene.add(motes);
-  let currentY=0, lastTime=0;
-  moveScene=index=>foxMotion.setTarget(index*step);
+  moveScene = (index, via) => {
+    imageButton.hidden = !paused;
+    const jumped = motion.setTarget(index*step, via);
+    if (jumped && !paused && !reduced.matches) host.animate([{opacity: 0}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+    requestFrame();
+  };
   moveScene(selected);
-  function resize(){const w=host.clientWidth,h=Math.max(1,host.clientHeight);const compact=matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches;const span=compact?Math.max(7.8,7.4*h/w):13;camera.left=-span*w/h/2;camera.right=span*w/h/2;camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();renderer.setSize(w,h,false);foxRenderer.setSize(w,h,false);boardRenderer.setSize(w,h);}
-  new ResizeObserver(resize).observe(host);resize();
-  function frame(time){
-    const dt=Math.min((time-lastTime)/1000,.05);lastTime=time;
-    if(!document.hidden)try{
-      const pose=foxMotion.update(dt,time);
-      currentY=pose.height;
-      coinTrail.update(currentY, dt, time);
-      const moving=pose.moving;
-      sun.intensity=environment.draw(currentY/step,time);
-      sun.position.set(-6,currentY+11,9);sun.target.position.set(0,currentY,0);
-      fill.position.set(8,currentY+5,-8);
-      const mobile=innerWidth<700;
-      const lookY=currentY+2;
-      const centerX=mobile ? -1.2*Math.cos(currentY/step*Math.PI) : 0;
-      camera.position.set(9+centerX,lookY+7,13);camera.lookAt(centerX,lookY,0);
-      if(mobile)camera.setViewOffset(host.clientWidth,host.clientHeight,0,0,host.clientWidth,host.clientHeight);else camera.clearViewOffset();
-      islands.forEach((island,i)=>{island.visible=Math.abs(i*step-currentY)<13;});
-      motes.position.y=currentY;if(!reduced.matches)motes.rotation.y=time*.000018;
-      renderer.render(scene,camera);
-      boards.forEach((board,i)=>{
-        const visible = Math.abs(i*step-currentY)<8;
-        board.visible=visible;
-        cards[i].style.visibility=visible?'visible':'hidden';
-        cards[i].inert=i!==selected || moving;
-      });
-      boardRenderer.render(boardScene,camera);
-      camera.layers.set(1);
-      foxRenderer.render(scene,camera);
-      camera.layers.set(0);
-      if(!document.body.classList.contains('world-ready')){
-        document.body.classList.add('world-ready');
-        $('scene-status').textContent='';
-      }
-    }catch(error){console.error('frame skipped',error);}
-    requestAnimationFrame(frame);
+
+  // The same camera positions the painted sign and its keyboard-accessible hit target.
+  const center = new T.Vector3();
+  const size = new T.Vector3();
+  const bounds = new T.Box3();
+  function positionButton(art) {
+    bounds.setFromObject(art);
+    bounds.getCenter(center).project(camera);
+    bounds.getSize(size);
+    const pixels = host.clientHeight / (camera.top - camera.bottom);
+    imageButton.style.left = `${(center.x+1)*50}%`;
+    imageButton.style.top = `${(1-center.y)*50}%`;
+    imageButton.style.width = `${size.x*pixels}px`;
+    imageButton.style.height = `${size.y*pixels}px`;
+    imageButton.hidden = false;
   }
-  requestAnimationFrame(frame);
+
+  function resize() {
+    const width = Math.max(1,host.clientWidth);
+    const height = Math.max(1,host.clientHeight);
+    const stacked = host.offsetLeft === 0;
+    const span = Math.max(8, 6.5 * height / width);
+    const across = span * width / height;
+    camera.left = -Math.max(3.24,across * (stacked ? .5 : .4));
+    camera.right = camera.left + across;
+    camera.top = span / 2;
+    camera.bottom = -camera.top;
+    camera.updateProjectionMatrix();
+    motes.material.size = T.MathUtils.clamp(height / 51,8,22);
+    renderer.setSize(width,height,false);
+    if (!paused) imageButton.hidden = true;
+    requestFrame();
+  }
+  new ResizeObserver(resize).observe(host);
+  resize();
+
+  function frame(time) {
+    frameId = null;
+    if (paused) return;
+    const dt = Math.min((time-lastTime)/1000,.05);
+    lastTime = time;
+    const {height,moving} = motion.update(dt,time);
+    const position = height/step;
+    const side = -Math.cos(position*Math.PI);
+    const lookY = height + 1.53;
+    const centerX = 1.28*side;
+    camera.position.set(centerX+1.45,lookY+3.7,16);
+    camera.lookAt(centerX,lookY,0);
+    sun.intensity = environment.draw(position,time);
+    sun.position.set(3.2,height+7,7.3);
+    sun.target.position.set(0,height,0);
+    lanternLight.position.set(-side*.78,height+.78,1.14);
+    const drift = reduced.matches ? 0 : time * .001;
+    motes.position.set(Math.sin(drift*.45)*.14,height+Math.sin(drift)*.1,0);
+    motes.rotation.z = Math.sin(drift*.35)*.055;
+    coins.update(height,dt,time);
+    islands.forEach(({group,land,loadArt},i) => {
+      const distance = i-position;
+      group.visible = distance > -1.55 && distance < 1.25;
+      // Float distant islands back into the mist. The ladder stays fixed under the paws.
+      const distant = T.MathUtils.smoothstep(Math.abs(distance),.43,1);
+      land.position.z = -4.6*distant;
+      land.position.y = distance < 0 ? -3.85*distant : 0;
+      land.visible = distance > -1 && distance < 1.15;
+      if (group.visible && loadArt) loadArt();
+    });
+    renderer.render(scene,camera);
+    host.classList.toggle('climbing',moving);
+    const art = islands[selected].art;
+    if (!moving && art && imageButton.hidden) positionButton(art);
+    if (!document.body.classList.contains('world-ready')) {
+      document.body.classList.remove('world-failed');
+      document.body.classList.add('world-ready');
+      $('scene-status').textContent = '';
+      $('coin-quest').hidden = false;
+    }
+    if (!reduced.matches) requestFrame();
+  }
+  renderer.domElement.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    paused = true;
+    host.classList.remove('climbing');
+    showFallback();
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    paused = false;
+    resize();
+  });
 }
-
-

@@ -9,16 +9,15 @@ My work spans Unity and C#, authoritative multiplayer, backend services, analyti
 The portfolio has two connected experiences:
 
 - **Classic portfolio — `index.html`**: browse company projects, personal games, 3D artwork, experience, education, and technologies. Use the top navigation to jump between Games, 3D art, and contact. Project cards include available browser, download, Google Play, or App Store links.
-- **The Little Climb — `adventure.html`**: explore the projects as an interactive orthographic world. A fox climbs a ladder between eleven floating islands, one game per level. Each island has its own environment, artwork board, and project links.
+- **The Little Climb — `adventure.html`** follows a fox across 15 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
 
-On The Little Climb, navigate with:
+### Playing The Little Climb
 
-- **Up / Down arrows** or **W / S** to climb.
-- **Mouse wheel or trackpad scrolling** to move one level at a time.
-- **The circular arrow buttons** near the bottom of the screen.
-- **The trail dots** to jump directly to a game.
+Climb with **↑ / ↓**, **W / S**, the on-screen arrows, a mouse wheel or a trackpad. On a touchscreen, swipe up or down. Choose a trail dot to visit a project directly. Longer jumps use a short fade, and reduced motion skips the animations.
 
-The fox steps onto each island when it stops climbing. Boards are angled into the scene, and the fox remains visible in front of them. Scroll or climb in either direction to revisit previous games.
+Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 42 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
+
+For a local preview, run `node server.cjs` and open [The Little Climb](http://127.0.0.1:4173/adventure.html). Run the tests with `node --test`.
 
 ## Company projects and credits
 

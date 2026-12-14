@@ -16,11 +16,26 @@ export function createFoxMotion(T, rig, reduced) {
   const eyeY=eyes.map(e=>e.scale.y);
   let blinkIn=2,blink=0,flickIn=4,flick=1,flickEar=0,lookIn=3,lookTarget=0,look=0;
   const local=new T.Vector3(),stance=new T.Vector3();
+  function settle() {
+    height = target;
+    speed = engage = 0;
+    arrival = 1;
+  }
   return {
-    setTarget(y){target=y;},
+    setTarget(y, via='climb') {
+      target = y;
+      // A direct jump crosses the same coins without waiting through every island.
+      const jump = via === 'replay' || (via === 'trail' && Math.abs(target-height) > 6.002);
+      if (jump) settle();
+      return jump;
+    },
     update(dt,time){
       const seconds=time*.001;
-      if(reduced.matches){height=target;speed=0;engage=0;arrival=1;}
+      if(reduced.matches) {
+        settle();
+        blink = look = lookTarget = 0;
+        flick = 1;
+      }
       else {
         const gap=target-height,wanted=Math.abs(gap)>.002;
         // Approach and turn before pulling up. Settle back only after stopping.
@@ -51,7 +66,7 @@ export function createFoxMotion(T, rig, reduced) {
       // Land inside the alternating island footprint, not beside the ladder.
       const islandSide=Math.round(height/6)%2===0?-1:1;
       const transfer=Math.sin(grip*Math.PI);
-      root.position.set(islandSide*1.3*(1-grip)+Math.sin(stride)*.025*energy,height+.12*grip+transfer*.07,1.28+.22*grip);
+      root.position.set(islandSide*1.22*(1-grip)+Math.sin(stride)*.025*energy,height+.12*grip+transfer*.07,1.28+.22*grip);
       if(setSit)setSit(1-grip,root.position);
       // Idle weight shift: the body drifts over one leg and the hips tilt (loaded hip rises), then back the other way.
       const sway=reduced.matches?0:Math.sin(seconds*.55)*(1-grip);
@@ -60,7 +75,8 @@ export function createFoxMotion(T, rig, reduced) {
       // Idle body offset raises the hips into the standing pose and eases back to the ladder stance.
       body.position.y=(reduced.matches?0:Math.sin(seconds*2)*.018*(1-grip)-Math.sin(Math.PI*arrival)*.05)-sitDrop*(1-grip);
       body.position.z=-.018*Math.cos(stride*2)*energy;
-      head.rotation.set(-Math.sign(speed)*.12*grip,Math.sin(stride)*.06*energy+look*(1-grip),(reduced.matches?0:Math.sin(seconds*1.5)*.04*(1-grip))+look*.12*(1-grip));
+      head.rotation.set(-.16*(1-grip)-Math.sign(speed)*.12*grip,Math.sin(stride)*.06*energy+(.08+look)*(1-grip),(reduced.matches?0:Math.sin(seconds*1.5)*.04*(1-grip))+look*.12*(1-grip));
+      tail.rotation.y=-.38*(1-grip);
       tail.rotation.x=reduced.matches?0:Math.sin(seconds*2.8-stride*.3)*(.1+.12*energy)+Math.sin(seconds*16)*.16*(1-arrival)*(1-grip);
       tail.rotation.z=-.85+Math.sin(stride-.6)*.1*energy+(reduced.matches?0:(Math.sin(seconds*1.3)*.07+Math.sin(seconds*.37)*.05)*(1-grip));
       root.updateMatrixWorld(true);

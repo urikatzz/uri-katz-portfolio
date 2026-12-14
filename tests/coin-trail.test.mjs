@@ -48,3 +48,19 @@ test('replay returns without awarding coins, then starts a fresh challenge', () 
   trail.update(6, .016, 4000);
   assert.equal(elements.get('coin-count').textContent, '3');
 });
+
+test('the main camera can see the three coins above the starting island', () => {
+  const { scene, trail } = setup(true);
+  const camera = new THREE.OrthographicCamera(-3, 3, 5.35, -2.35, .1, 30);
+  camera.position.z = 16;
+  trail.update(0, .016, 0);
+  scene.updateMatrixWorld();
+  camera.updateMatrixWorld();
+  const visible = new Set();
+  scene.traverseVisible(object => {
+    if (!object.isMesh || !object.layers.test(camera.layers)) return;
+    const position = object.getWorldPosition(new THREE.Vector3()).project(camera);
+    if (Math.abs(position.x) < 1 && Math.abs(position.y) < 1) visible.add(object.parent);
+  });
+  assert.equal(visible.size, 3);
+});

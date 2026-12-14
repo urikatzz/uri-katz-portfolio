@@ -9,10 +9,18 @@ export function createCoinTrail(T, scene, islandCount, step, reduced) {
   const fill = document.getElementById('coin-fill');
   const message = document.getElementById('coin-message');
   const replay = document.getElementById('coin-replay');
-  const gold = new T.MeshStandardMaterial({color:0xffcb45, metalness:.65, roughness:.28, emissive:0xb56808, emissiveIntensity:.3});
-  const rim = new T.MeshStandardMaterial({color:0xffef9d, metalness:.5, roughness:.25});
-  const discGeometry = new T.CylinderGeometry(.23,.23,.085,24);
-  const rimGeometry = new T.TorusGeometry(.185,.022,6,24);
+  const gold = new T.MeshStandardMaterial({color:0xffaa11, metalness:.33, roughness:.34, emissive:0xde6500, emissiveIntensity:.6});
+  const rim = new T.MeshStandardMaterial({color:0xffe57b, metalness:.24, roughness:.28, emissive:0xffb000, emissiveIntensity:.6});
+  const glint = new T.MeshBasicMaterial({color:0xfff4b2, toneMapped:false});
+  const discGeometry = new T.CylinderGeometry(.242,.242,.095,40);
+  const rimGeometry = new T.TorusGeometry(.219,.021,8,40);
+  const star = new T.Shape();
+  star.moveTo(0,.152);
+  star.quadraticCurveTo(.035,.035,.146,0);
+  star.quadraticCurveTo(.035,-.035,0,-.152);
+  star.quadraticCurveTo(-.035,-.035,-.146,0);
+  star.quadraticCurveTo(-.035,.035,0,.152);
+  const stampGeometry = new T.ShapeGeometry(star);
   const coins = [];
   let collected = 0, previousHeight = 0, returning = false;
   const total = (islandCount - 1) * 3;
@@ -22,21 +30,15 @@ export function createCoinTrail(T, scene, islandCount, step, reduced) {
     for (let rung=1; rung<=3; rung++) {
       const height = island*step + rung*step/4;
       const root = new T.Group();
-      root.position.set(0,height+.9,1.8);
+      root.position.set(-.32,height+.62,1.5);
       const disc = new T.Mesh(discGeometry,gold);
       disc.rotation.x = Math.PI/2;
       root.add(disc);
-      for (const side of [-1,1]) {
-        const edge = new T.Mesh(rimGeometry,rim);
-        edge.position.z = side*.049;
-        root.add(edge);
-        const stamp = new T.Mesh(new T.OctahedronGeometry(.095),rim);
-        stamp.scale.z = .22;
-        stamp.position.z = side*.05;
-        root.add(stamp);
-      }
-      // Use the fox's foreground pass so the island boards cannot cover coins.
-      root.traverse(object => object.layers.set(1));
+      const edge = new T.Mesh(rimGeometry,rim);
+      edge.position.z = .049;
+      const stamp = new T.Mesh(stampGeometry,glint);
+      stamp.position.z = .053;
+      root.add(edge,stamp);
       scene.add(root);
       coins.push({root,height,collected:false});
     }
@@ -47,7 +49,7 @@ export function createCoinTrail(T, scene, islandCount, step, reduced) {
   const particles = Array.from({length:60}, () => {
     const material = new T.MeshBasicMaterial({color:0xffd76b,transparent:true});
     const mesh = new T.Mesh(particleGeometry,material);
-    mesh.layers.set(1); mesh.visible=false; scene.add(mesh);
+    mesh.visible=false; scene.add(mesh);
     return {mesh,velocity:new T.Vector3(),life:0,duration:1};
   });
   let nextParticle=0;
@@ -97,8 +99,8 @@ export function createCoinTrail(T, scene, islandCount, step, reduced) {
         }
         coin.root.visible=!returning && !coin.collected && Math.abs(coin.height-height)<12;
         if(coin.root.visible) {
-          coin.root.rotation.y=reduced.matches?.6:time*.002+coin.height;
-          coin.root.position.y=coin.height+.9+(reduced.matches?0:Math.sin(time*.003+coin.height)*.07);
+          coin.root.rotation.y=.11+(reduced.matches?0:Math.sin(time*.0018+coin.height)*.42);
+          coin.root.position.y=coin.height+.62+(reduced.matches?0:Math.sin(time*.003+coin.height)*.055);
         }
       }
       previousHeight=height;
