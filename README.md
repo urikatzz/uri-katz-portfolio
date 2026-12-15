@@ -8,7 +8,7 @@ My work spans Unity and C#, authoritative multiplayer, backend services, analyti
 
 The portfolio has two connected experiences:
 
-- **Classic portfolio — `index.html`** opens with [Game Software Factory](https://github.com/urikatzz/hermes-factory), a team of AI agents in Hermes that helps me build and playtest Unity games. Select the factory floor screenshot to see the agents and their work orders at full size. The rest of the portfolio covers professional projects, personal games and 3D artwork.
+- **Classic portfolio — `index.html`** opens with [Game Software Factory](https://github.com/urikatzz/hermes-factory), an agent orchestration layer on Hermes that turns game ideas into playable Unity and web prototypes. Select the factory floor screenshot to see the agents and their work orders at full size. The rest of the portfolio covers professional projects, personal games and 3D artwork.
 - **The Little Climb — `adventure.html`** follows a fox across 16 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
 
 ### Playing The Little Climb
