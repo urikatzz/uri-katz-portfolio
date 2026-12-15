@@ -145,7 +145,7 @@ export const games = [
     "title": "Game Software Factory",
     "platform": "Hermes · Multi-agent system",
     "image": "assets/factory-floor.jpg",
-    "description": "I built an agent orchestration layer on Hermes that turns a game idea into a playable prototype, in Unity or for the web. A controller sends each Kanban card to a role agent (developer, artist, audio, QA, reviewer), picks each agent's model, and gates progress on review scores. The core loop is tested before content is produced. Concept art becomes 3D models through Tripo and Blender. I approve the art direction and can watch every agent on the live factory floor.",
+    "description": "I built an agent orchestration layer on Hermes where a team of AI agents turns a game idea into a playable game. I set the direction and can watch every agent at work on the live factory floor.",
     "links": [
       [
         "View on GitHub",
