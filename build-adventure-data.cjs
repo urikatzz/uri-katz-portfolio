@@ -5,7 +5,7 @@ const html = fs.readFileSync('dist/index.html', 'utf8');
 const app = fs.readFileSync('dist/app.js', 'utf8');
 const personal = vm.runInNewContext(app.slice(0, app.indexOf('const artworks')) + ';projects');
 const text = value => value.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-const companies = [...html.matchAll(/<article class="company-project[\s\S]*?<\/article>/g)].map(([article]) => {
+const companies = [...html.matchAll(/<article class="(?:ai-card|company-project)[\s\S]*?<\/article>/g)].map(([article]) => {
   const climb = Object.fromEntries([...article.matchAll(/data-climb-(\w+)="([^"]+)"/g)]
     .map(([,field,value]) => [field, text(value)]));
   const links = [...article.matchAll(/<a class="store-link" href="([^"]+)"[^>]*>(.*?)<\/a>/g)]

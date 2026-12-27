@@ -145,7 +145,7 @@ export const games = [
     "title": "AI Learning",
     "platform": "Web · Free & open",
     "image": "assets/ai-learning.jpg",
-    "description": "A free site that explains AI from the basics to advanced topics. It has a searchable glossary of more than 200 terms, learning paths to follow in order, and interactive labs where you can train a tiny transformer and watch it learn.",
+    "description": "A free site that explains AI from the basics to advanced topics, with more than 200 terms, learning paths, and labs where you can train a tiny transformer.",
     "links": [
       [
         "Start learning",
@@ -162,7 +162,7 @@ export const games = [
     "title": "Magnet Tile Builder",
     "platform": "Web · Touch & desktop",
     "image": "assets/magnet-tile-builder.jpg",
-    "description": "A touch game for building with see-through magnetic tiles, in 3D and flat. Follow ready builds such as a castle, a pirate ship and a rocket launch, or make your own. Then turn on physics to pull the magnets apart, and let little toy animals explore what you built.",
+    "description": "A touch game for building with see-through magnetic tiles, in 3D and flat. Follow a ready build or make your own, then turn on physics and pull it apart.",
     "links": [
       [
         "Play in browser",
@@ -179,7 +179,7 @@ export const games = [
     "title": "Tanks Empires",
     "platform": "Web · Solo & online multiplayer",
     "image": "assets/tanks-empires.jpg",
-    "description": "A real-time strategy game that runs in the browser. Harvest, build a base, advance through four ages and destroy the enemy headquarters with the tanks of the Iron Legion or the bikes of the Road Reapers. Play against the bot, team up 2 against 2, or battle friends online.",
+    "description": "A real-time strategy game that runs in the browser. Build a base, advance through four ages and destroy the enemy headquarters, against the bot or friends online.",
     "links": [
       [
         "Play in browser",
@@ -196,7 +196,7 @@ export const games = [
     "title": "Urca",
     "platform": "Mac & phone · Open source",
     "image": "assets/urca-diagram.jpg",
-    "description": "I built Urca to run the coding agents on my Mac from my phone. It opens Claude Code, Codex and other agents in any project, gives each one its own git worktree if needed, and keeps them working after the app is closed. The phone connects over a private Tailscale network, with no Urca cloud and no tracking.",
+    "description": "I built Urca to run the coding agents on my Mac from my phone. They keep working after the app is closed, over a private network with no Urca cloud and no tracking.",
     "links": [
       [
         "View on GitHub",

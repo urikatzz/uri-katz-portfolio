@@ -8,7 +8,7 @@ My work spans Unity and C#, authoritative multiplayer, backend services, analyti
 
 The portfolio has two connected experiences:
 
-- **Classic portfolio — `index.html`** opens with an AI Projects section. It starts with [Game Software Factory](https://github.com/urikatzz/hermes-factory), an agent orchestration layer on Hermes that turns game ideas into playable Unity and web games. Select the factory floor screenshot to see the agents and their work orders at full size. Next come [Urca](https://github.com/urikatzz/urca), which runs the coding agents on a Mac from a phone, and two browser games: [Tanks Empires](https://urikatzz.github.io/TanksOfEmpiresWebOnline/) and [Magnet Tile Builder](https://urikatzz.github.io/Magnets/). The section ends with [AI Learning](https://urikatzz.github.io/ai-learning/), a free site that explains AI. The rest of the portfolio covers professional projects, personal games and 3D artwork.
+- **Classic portfolio — `index.html`** opens with an AI Projects section. It leads with [Game Software Factory](https://github.com/urikatzz/hermes-factory), an agent orchestration layer on Hermes that turns game ideas into playable Unity and web games. Select the factory floor screenshot to see the agents and their work orders at full size. Next come [Urca](https://github.com/urikatzz/urca), which runs the coding agents on a Mac from a phone, and two browser games: [Tanks Empires](https://urikatzz.github.io/TanksOfEmpiresWebOnline/) and [Magnet Tile Builder](https://urikatzz.github.io/Magnets/). The section ends with [AI Learning](https://urikatzz.github.io/ai-learning/), a free site that explains AI. The rest of the portfolio covers professional projects, personal games and 3D artwork. Five older personal games stay behind a button.
 - **The Little Climb — `adventure.html`** follows a fox across 20 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
 
 ### Playing The Little Climb
@@ -23,6 +23,6 @@ For a local preview, run `node server.cjs` and open the [classic portfolio](http
 
 ## Company projects and credits
 
-`dist/CV/` contains the supplied CV project notes and images for Blocky Block Worlds, Trailz, and Animals & Coins. Store links are retained where they were provided.
+`dist/CV/` contains the CV that visitors can download, without a phone number, and the supplied CV project notes and images for Blocky Block Worlds, Trailz, and Animals & Coins. Store links are retained where they were provided.
 
 The original artwork and games belong to their respective owners. `assets.json` records the original Wix image identifiers used as provenance for the local gallery assets.

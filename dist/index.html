@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Games and 3D art by Uri Katz. Explore Unity experiments, Android games, and 3D work from Uri Games.">
+  <meta name="description" content="Uri Katz is a software engineer who builds Unity games, backend services and AI agent tools. See shipped mobile games, playable browser games and open-source projects.">
   <meta name="theme-color" content="#111312">
-  <title>Uri Katz — Games & 3D Art | Uri Games</title>
+  <title>Uri Katz — Software Engineer | Games, Backend & AI</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4.5l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.6L20 28.7l-9.4 5 1.8-10.6-7.7-7.5 10.6-1.5z' fill='%23ffc83d' stroke='%23f6a24b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='16.5' cy='19' r='1.5' fill='%23382113'/%3E%3Ccircle cx='23.5' cy='19' r='1.5' fill='%23382113'/%3E%3Cpath d='M17 23q3 3 6 0' fill='none' stroke='%23382113' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -20,82 +20,71 @@
     <section class="hero wrap" aria-labelledby="intro">
       <div class="hero-row"><div class="hero-aside hero-personal intro-motion">
         <h1 id="intro" class="personal-heading intro-line">Hi, I’m <span class="name-accent">Uri.</span></h1>
-        <p class="intro-line">I love games, and I love writing the code that brings them to life. I’m curious about what happens behind the screen: how a game feels, how its systems work, and how a small idea can grow into something people enjoy playing.</p>
-        <p class="intro-line">I enjoy working with a team, sharing ideas, and solving problems together. I work hard, take responsibility for my work, and care about being someone my teammates can count on. I like learning from others and helping where I can.</p>
-        <p class="intro-line">There’s always something new I want to explore, whether it’s game development, technology, AI, or an interesting algorithm. I learn by experimenting, asking questions, and building things myself. That curiosity keeps me coding and trying new ideas.</p>
-        <div class="hero-actions intro-line"><a class="ghost-button" href="#ai-work">See my projects <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-role intro-line">Software engineer for games, backend and AI.</p>
+        <p class="intro-line">I have 10 years of experience in software, seven of them making Unity games. As CTO at Lootheads, I led four developers, designed the backends behind our games, and shipped two of them to the App Store and Google Play.</p>
+        <p class="intro-line">I love games, and I love writing the code that brings them to life. These days I also build AI agents and the tools to work with them. I enjoy working with a team, sharing ideas, and learning by building things myself.</p>
+        <div class="hero-actions intro-line"><a class="ghost-button" href="#ai-work">See my projects <span aria-hidden="true">↓</span></a><a class="ghost-button" href="CV/Uri-Katz-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a class="ghost-button" href="https://www.linkedin.com/in/uri-katz-166164124" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="ghost-button" href="https://github.com/urikatzz" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
       </div></div>
     </section>
-    <section class="company wrap" id="ai-work" aria-labelledby="ai-work-heading">
+    <section class="company ai-projects wrap" id="ai-work" aria-labelledby="ai-work-heading">
       <div class="section-heading"><div><h2 id="ai-work-heading">AI Projects<span> / 05</span></h2></div><p class="company-intro">Agent tools, games made with AI,<br>and a site for learning it.</p></div>
-      <article class="company-project" id="game-software-factory" data-climb-category="DEVELOPER TOOLS">
-        <div class="company-copy">
-          <p class="overline">DEVELOPER TOOLS</p>
-          <div class="company-title"><h3>Game Software Factory</h3></div>
-          <p class="company-platform">Hermes · Multi-agent system</p>
-          <p>I built an agent orchestration layer on Hermes where a team of AI agents turns a game idea into a playable game. I set the direction and can watch every agent at work on the live factory floor.</p>
-          <div class="company-tech">Python · Unity · Web (headless Chrome) · Tripo3D · Blender · FFmpeg</div>
-          <a class="store-link" href="https://github.com/urikatzz/hermes-factory" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-        <a class="factory-preview" href="assets/factory-floor.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the Hermes factory floor at full size in a new tab">
-          <img src="assets/factory-floor.jpg" width="1393" height="884" alt="The Hermes factory floor shows four agents working on code, level art, audio and playtesting beside their work orders." loading="lazy">
-        </a>
-      </article>
-      <article class="company-project" id="urca" data-climb-category="DEVELOPER TOOLS">
-        <div class="company-copy">
-          <p class="overline">DEVELOPER TOOLS</p>
-          <div class="company-title"><h3>Urca</h3></div>
-          <p class="company-platform">Mac &amp; phone · Open source</p>
-          <p>I built Urca to run the coding agents on my Mac from my phone. It opens Claude Code, Codex and other agents in any project, gives each one its own git worktree if needed, and keeps them working after the app is closed. The phone connects over a private Tailscale network, with no Urca cloud and no tracking.</p>
-          <div class="company-tech">Go · TypeScript · React · xterm.js · tmux · Tailscale</div>
-          <a class="store-link" href="https://github.com/urikatzz/urca" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-        <a class="factory-preview" href="assets/urca-diagram.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the Urca diagram at full size in a new tab">
-          <img src="assets/urca-diagram.jpg" width="1400" height="776" alt="Diagram of Urca: a phone connects over Tailscale to a Mac, where coding agents keep running in tmux." loading="lazy">
-        </a>
-      </article>
-      <article class="company-project" id="tanks-empires" data-climb-category="BROWSER STRATEGY GAME">
-        <div class="company-copy">
-          <p class="overline">BROWSER STRATEGY GAME</p>
-          <div class="company-title"><h3>Tanks Empires</h3></div>
-          <p class="company-platform">Web · Solo &amp; online multiplayer</p>
-          <p>A real-time strategy game that runs in the browser. Harvest, build a base, advance through four ages and destroy the enemy headquarters with the tanks of the Iron Legion or the bikes of the Road Reapers. Play against the bot, team up 2 against 2, or battle friends online.</p>
-          <div class="company-tech">JavaScript · Three.js · WebRTC · Node.js</div>
-          <a class="store-link" href="https://urikatzz.github.io/TanksOfEmpiresWebOnline/" target="_blank" rel="noopener noreferrer">Play in browser ↗</a>
-          <a class="store-link" href="https://github.com/urikatzz/TanksOfEmpiresWebOnline" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-        <a class="factory-preview play-preview" href="https://urikatzz.github.io/TanksOfEmpiresWebOnline/" target="_blank" rel="noopener noreferrer" aria-label="Play Tanks Empires in a new tab">
-          <img src="assets/tanks-empires.jpg" width="1400" height="880" alt="Tanks Empires title screen over a live battle between blue tanks and red motorbikes in the snow." loading="lazy">
-        </a>
-      </article>
-      <article class="company-project" id="magnet-tile-builder" data-climb-category="BROWSER BUILDING GAME">
-        <div class="company-copy">
-          <p class="overline">BROWSER BUILDING GAME</p>
-          <div class="company-title"><h3>Magnet Tile Builder</h3></div>
-          <p class="company-platform">Web · Touch &amp; desktop</p>
-          <p>A touch game for building with see-through magnetic tiles, in 3D and flat. Follow ready builds such as a castle, a pirate ship and a rocket launch, or make your own. Then turn on physics to pull the magnets apart, and let little toy animals explore what you built.</p>
-          <div class="company-tech">JavaScript · Three.js · Rapier physics</div>
-          <a class="store-link" href="https://urikatzz.github.io/Magnets/" target="_blank" rel="noopener noreferrer">Play in browser ↗</a>
-          <a class="store-link" href="https://github.com/urikatzz/Magnets" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-        <a class="factory-preview play-preview" href="https://urikatzz.github.io/Magnets/" target="_blank" rel="noopener noreferrer" aria-label="Play Magnet Tile Builder in a new tab">
-          <img src="assets/magnet-tile-builder.jpg" width="1400" height="880" alt="Magnet Tile Builder home screen with a colorful magnetic tile castle and a row of 3D builds to choose from." loading="lazy">
-        </a>
-      </article>
-      <article class="company-project" id="ai-learning" data-climb-category="LEARNING SITE">
-        <div class="company-copy">
-          <p class="overline">LEARNING SITE</p>
-          <div class="company-title"><h3>AI Learning</h3></div>
-          <p class="company-platform">Web · Free &amp; open</p>
-          <p>A free site that explains AI from the basics to advanced topics. It has a searchable glossary of more than 200 terms, learning paths to follow in order, and interactive labs where you can train a tiny transformer and watch it learn.</p>
-          <div class="company-tech">JavaScript · HTML · CSS</div>
-          <a class="store-link" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer">Start learning ↗</a>
-          <a class="store-link" href="https://github.com/urikatzz/ai-learning" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-        <a class="factory-preview play-preview" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer" aria-label="Open AI Learning in a new tab">
-          <img src="assets/ai-learning.jpg" width="1400" height="880" alt="AI Learning home page with popular topics such as machine learning, deep learning and generative AI." loading="lazy">
-        </a>
-      </article>
+      <div class="ai-grid">
+        <article class="ai-card ai-lead" id="game-software-factory" data-climb-category="DEVELOPER TOOLS">
+          <a class="ai-picture" href="assets/factory-floor.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the Hermes factory floor at full size in a new tab"><img src="assets/factory-floor.jpg" width="1393" height="884" alt="The Hermes factory floor shows four agents working on code, level art, audio and playtesting beside their work orders." loading="lazy"></a>
+          <div class="ai-copy">
+            <p class="overline">DEVELOPER TOOLS</p>
+            <h3>Game Software Factory</h3>
+            <p class="company-platform">Hermes · Multi-agent system</p>
+            <p>I built an agent orchestration layer on Hermes where a team of AI agents turns a game idea into a playable game. I set the direction and can watch every agent at work on the live factory floor.</p>
+            <div class="ai-tech">Python · Unity · Web (headless Chrome) · Tripo3D · Blender · FFmpeg</div>
+            <div class="ai-links"><a class="store-link" href="https://github.com/urikatzz/hermes-factory" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          </div>
+        </article>
+        <article class="ai-card" id="urca" data-climb-category="DEVELOPER TOOLS">
+          <a class="ai-picture" href="assets/urca-diagram.jpg" target="_blank" rel="noopener noreferrer" aria-label="View the Urca diagram at full size in a new tab"><img src="assets/urca-diagram.jpg" width="1400" height="776" alt="Diagram of Urca: a phone connects over Tailscale to a Mac, where coding agents keep running in tmux." loading="lazy"></a>
+          <div class="ai-copy">
+            <p class="overline">DEVELOPER TOOLS</p>
+            <h3>Urca</h3>
+            <p class="company-platform">Mac &amp; phone · Open source</p>
+            <p>I built Urca to run the coding agents on my Mac from my phone. They keep working after the app is closed, over a private network with no Urca cloud and no tracking.</p>
+            <div class="ai-tech">Go · TypeScript · React · tmux · Tailscale</div>
+            <div class="ai-links"><a class="store-link" href="https://github.com/urikatzz/urca" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          </div>
+        </article>
+        <article class="ai-card" id="tanks-empires" data-climb-category="BROWSER STRATEGY GAME">
+          <a class="ai-picture" href="https://urikatzz.github.io/TanksOfEmpiresWebOnline/" target="_blank" rel="noopener noreferrer" aria-label="Play Tanks Empires in a new tab"><img src="assets/tanks-empires.jpg" width="1400" height="880" alt="Tanks Empires title screen over a live battle between blue tanks and red motorbikes in the snow." loading="lazy"></a>
+          <div class="ai-copy">
+            <p class="overline">BROWSER STRATEGY GAME</p>
+            <h3>Tanks Empires</h3>
+            <p class="company-platform">Web · Solo &amp; online multiplayer</p>
+            <p>A real-time strategy game that runs in the browser. Build a base, advance through four ages and destroy the enemy headquarters, against the bot or friends online.</p>
+            <div class="ai-tech">JavaScript · Three.js · WebRTC · Node.js</div>
+            <div class="ai-links"><a class="store-link" href="https://urikatzz.github.io/TanksOfEmpiresWebOnline/" target="_blank" rel="noopener noreferrer">Play in browser ↗</a><a class="store-link" href="https://github.com/urikatzz/TanksOfEmpiresWebOnline" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          </div>
+        </article>
+        <article class="ai-card" id="magnet-tile-builder" data-climb-category="BROWSER BUILDING GAME">
+          <a class="ai-picture" href="https://urikatzz.github.io/Magnets/" target="_blank" rel="noopener noreferrer" aria-label="Play Magnet Tile Builder in a new tab"><img src="assets/magnet-tile-builder.jpg" width="1400" height="880" alt="Magnet Tile Builder home screen with a colorful magnetic tile castle and a row of 3D builds to choose from." loading="lazy"></a>
+          <div class="ai-copy">
+            <p class="overline">BROWSER BUILDING GAME</p>
+            <h3>Magnet Tile Builder</h3>
+            <p class="company-platform">Web · Touch &amp; desktop</p>
+            <p>A touch game for building with see-through magnetic tiles, in 3D and flat. Follow a ready build or make your own, then turn on physics and pull it apart.</p>
+            <div class="ai-tech">JavaScript · Three.js · Rapier physics</div>
+            <div class="ai-links"><a class="store-link" href="https://urikatzz.github.io/Magnets/" target="_blank" rel="noopener noreferrer">Play in browser ↗</a><a class="store-link" href="https://github.com/urikatzz/Magnets" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          </div>
+        </article>
+        <article class="ai-card" id="ai-learning" data-climb-category="LEARNING SITE">
+          <a class="ai-picture" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer" aria-label="Open AI Learning in a new tab"><img src="assets/ai-learning.jpg" width="1400" height="880" alt="AI Learning home page with popular topics such as machine learning, deep learning and generative AI." loading="lazy"></a>
+          <div class="ai-copy">
+            <p class="overline">LEARNING SITE</p>
+            <h3>AI Learning</h3>
+            <p class="company-platform">Web · Free &amp; open</p>
+            <p>A free site that explains AI from the basics to advanced topics, with more than 200 terms, learning paths, and labs where you can train a tiny transformer.</p>
+            <div class="ai-tech">JavaScript · HTML · CSS</div>
+            <div class="ai-links"><a class="store-link" href="https://urikatzz.github.io/ai-learning/" target="_blank" rel="noopener noreferrer">Start learning ↗</a><a class="store-link" href="https://github.com/urikatzz/ai-learning" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          </div>
+        </article>
+      </div>
     </section>
     <section class="company wrap" id="company" aria-labelledby="company-heading">
       <div class="section-heading"><div><p class="overline">PROFESSIONAL WORK</p><h2 id="company-heading">Games &amp; apps<span> / 06</span></h2></div><p class="company-intro">Games and apps<br>I’ve worked on.</p></div>
@@ -131,12 +120,13 @@
       </article>
     </section>
     <section class="wrap work" id="work" aria-labelledby="games-heading">
-      <div class="section-heading"><h2 id="games-heading">Personal games<span> / 08</span></h2><span class="section-note">THE URI GAMES COLLECTION</span></div>
+      <div class="section-heading"><h2 id="games-heading">Personal games<span> / 09</span></h2><span class="section-note">THE URI GAMES COLLECTION</span></div>
       <article class="featured">
         <div class="featured-image"><img src="assets/flocking.png" alt="A school of colorful fish in the Flocking Simulation" fetchpriority="high"><span class="image-label">FLOCKING SIMULATION</span></div>
         <div class="featured-copy"><div class="tags"><span>PC</span><span>UNITY ECS</span></div><p class="overline">SIMULATION / EXPERIMENT</p><h3>One world.<br>12,000 fish.</h3><p>A flocking simulation built with Unity ECS, bringing 12,000 fish together in motion.</p><a class="button" href="https://drive.google.com/file/d/1v2PTeU6l6TmYa8oVXgJqZsUQAG6GCW5O/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download for PC <span>↗</span></a><span class="project-title">Flocking Simulation</span></div>
       </article>
       <div class="project-grid" id="projects"></div>
+      <button class="ghost-button games-toggle" type="button" aria-expanded="false" aria-controls="projects">Show older games</button>
     </section>
     <section class="art-section is-collapsed" id="art" aria-labelledby="art-heading"><div class="wrap"><div class="section-heading art-heading"><div><h2 id="art-heading">Another dimension.</h2><p class="art-intro">Models, materials, and motion.<br>A collection of my 3D work.</p></div><button class="art-toggle" type="button" aria-expanded="false" aria-controls="artworks"><span class="art-toggle-label">Maximize gallery</span><span aria-hidden="true">⌄</span></button></div><div class="art-grid" id="artworks"></div></div></section>
 
@@ -147,8 +137,11 @@
     <div class="contact-options">
       <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=urikatzemail%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a>
       <a class="email-app" href="mailto:urikatzemail@gmail.com">Open email app ↗</a>
+      <a class="email-app" href="CV/Uri-Katz-CV.pdf" download>Download CV ↓</a>
+      <a class="email-app" href="https://www.linkedin.com/in/uri-katz-166164124" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="email-app" href="https://github.com/urikatzz" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
-    <p class="contact-help">Choose Gmail or your email app, or copy the address above.</p>
+    <p class="contact-help">Write to me by email or on LinkedIn, or copy the address above.</p>
   </section>
   <footer class="wrap"><span>© <span id="year">2026</span> Uri Games · Uri Katz</span><a href="#">Back to top ↑</a></footer>
   <dialog id="viewer" aria-label="3D artwork preview"><button class="close-viewer" aria-label="Close artwork">Close ×</button><div id="viewer-content"></div><p id="viewer-caption"></p></dialog>

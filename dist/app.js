@@ -11,7 +11,19 @@ const projects = [
 const artworks = [
  ['Bicycle','bicycle.jpg'],['Tank','tank.jpg'],['Teddy bear','bear.jpg'],['Concept car','car.jpg'],['Coffee study','coffee.jpg'],['Compact car','mini.jpeg'],['Character sculpture','sculpture.gif'],['Pod racer','racer.jpg','racer.mp4'],['Glass animation','glass.jpg','glass.mp4'],['Fox animation','fox-animation.jpg','fox-animation.mp4'],['Fox','fox.jpg'],['Stone material','stones.jpg']
 ];
-document.querySelector('#projects').innerHTML = projects.map((p,i) => `<article class="project"><div class="project-picture"><img src="assets/${p.image}" alt="${p.title} gameplay" loading="lazy"></div><div class="project-meta"><h3>${p.title}</h3><span class="platform">${p.platform}</span></div><p>${p.description}</p>${p.links?.length ? `<div class="project-links">${p.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}</div>` : ''}</article>`).join('');
+// Show the strongest games first; the rest stay one click away.
+const recentGames = 3;
+document.querySelector('#projects').innerHTML = projects.map((p,i) => `<article class="project"${i<recentGames?'':' hidden'}><div class="project-picture"><img src="assets/${p.image}" alt="${p.title} gameplay" loading="lazy"></div><div class="project-meta"><h3>${p.title}</h3><span class="platform">${p.platform}</span></div><p>${p.description}</p>${p.links?.length ? `<div class="project-links">${p.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}</div>` : ''}</article>`).join('');
+const gamesToggle = document.querySelector('.games-toggle');
+const olderGames = [...document.querySelectorAll('#projects .project')].slice(recentGames);
+const labelGames = open => { gamesToggle.textContent = open ? 'Show fewer games' : `Show ${olderGames.length} older games`; };
+labelGames(false);
+gamesToggle.addEventListener('click', () => {
+ const open = gamesToggle.getAttribute('aria-expanded') !== 'true';
+ olderGames.forEach(game => { game.hidden = !open; });
+ gamesToggle.setAttribute('aria-expanded', String(open));
+ labelGames(open);
+});
 const artSection = document.querySelector('#art');
 const artToggle = document.querySelector('.art-toggle');
 artToggle?.addEventListener('click', () => {
@@ -42,5 +54,5 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 // Reveal sections as they scroll into view; content stays visible without JS or with reduced motion.
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
- document.querySelectorAll('.company-project,.featured,.project,.section-heading,.about-intro,.career-item,.about-block').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+ document.querySelectorAll('.company-project,.ai-card,.featured,.project,.section-heading,.about-intro,.career-item,.about-block').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 }
