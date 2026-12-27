@@ -142,23 +142,6 @@ export const games = [
     "category": "COMPANY GAME"
   },
   {
-    "title": "AI Learning",
-    "platform": "Web · Free & open",
-    "image": "assets/ai-learning.jpg",
-    "description": "A free site that explains AI from the basics to advanced topics, with more than 200 terms, learning paths, and labs where you can train a tiny transformer.",
-    "links": [
-      [
-        "Start learning",
-        "https://urikatzz.github.io/ai-learning/"
-      ],
-      [
-        "View on GitHub",
-        "https://github.com/urikatzz/ai-learning"
-      ]
-    ],
-    "category": "LEARNING SITE"
-  },
-  {
     "title": "Magnet Tile Builder",
     "platform": "Web · Touch & desktop",
     "image": "assets/magnet-tile-builder.jpg",
@@ -191,6 +174,23 @@ export const games = [
       ]
     ],
     "category": "BROWSER STRATEGY GAME"
+  },
+  {
+    "title": "AI Learning",
+    "platform": "Web · Free & open",
+    "image": "assets/ai-learning.jpg",
+    "description": "A free site that explains AI from the basics to advanced topics, with more than 200 terms, learning paths, and labs where you can train a tiny transformer.",
+    "links": [
+      [
+        "Start learning",
+        "https://urikatzz.github.io/ai-learning/"
+      ],
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/ai-learning"
+      ]
+    ],
+    "category": "LEARNING SITE"
   },
   {
     "title": "Urca",
