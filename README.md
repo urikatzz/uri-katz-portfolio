@@ -23,6 +23,6 @@ For a local preview, run `node server.cjs` and open the [classic portfolio](http
 
 ## Company projects and credits
 
-`dist/CV/` contains the CV that visitors can download, without a phone number, and the supplied CV project notes and images for Blocky Block Worlds, Trailz, and Animals & Coins. Store links are retained where they were provided.
+`dist/CV/` contains the supplied CV project notes and images for Blocky Block Worlds, Trailz, and Animals & Coins. Store links are retained where they were provided.
 
 The original artwork and games belong to their respective owners. `assets.json` records the original Wix image identifiers used as provenance for the local gallery assets.
