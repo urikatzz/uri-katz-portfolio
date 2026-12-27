@@ -45,6 +45,7 @@
 .company-copy li{padding-left:4px;margin-bottom:12px}
 .company-tech{border-top:1px solid #40453d;padding-top:18px;color:#d9dfd2;font-size:13px;line-height:1.8}
 .factory-preview{display:block;cursor:zoom-in}
+.play-preview{cursor:pointer}
 .factory-preview img{height:auto;border-radius:8px}
 @media(max-width:650px){.company-intro{display:none}}
 .company-media{min-width:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px;background:#262e2c;border-radius:8px}

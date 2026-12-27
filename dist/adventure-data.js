@@ -142,6 +142,53 @@ export const games = [
     "category": "COMPANY GAME"
   },
   {
+    "title": "Magnet Tile Builder",
+    "platform": "Web · Touch & desktop",
+    "image": "assets/magnet-tile-builder.jpg",
+    "description": "A touch game for building with see-through magnetic tiles, in 3D and flat. Follow ready builds such as a castle, a pirate ship and a rocket launch, or make your own. Then turn on physics to pull the magnets apart, and let little toy animals explore what you built.",
+    "links": [
+      [
+        "Play in browser",
+        "https://urikatzz.github.io/Magnets/"
+      ],
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/Magnets"
+      ]
+    ],
+    "category": "BROWSER BUILDING GAME"
+  },
+  {
+    "title": "Tanks Empires",
+    "platform": "Web · Solo & online multiplayer",
+    "image": "assets/tanks-empires.jpg",
+    "description": "A real-time strategy game that runs in the browser. Harvest, build a base, advance through four ages and destroy the enemy headquarters with the tanks of the Iron Legion or the bikes of the Road Reapers. Play against the bot, team up 2 against 2, or battle friends online.",
+    "links": [
+      [
+        "Play in browser",
+        "https://urikatzz.github.io/TanksOfEmpiresWebOnline/"
+      ],
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/TanksOfEmpiresWebOnline"
+      ]
+    ],
+    "category": "BROWSER STRATEGY GAME"
+  },
+  {
+    "title": "Urca",
+    "platform": "Mac & phone · Open source",
+    "image": "assets/urca-diagram.jpg",
+    "description": "I built Urca to run the coding agents on my Mac from my phone. It opens Claude Code, Codex and other agents in any project, gives each one its own git worktree if needed, and keeps them working after the app is closed. The phone connects over a private Tailscale network, with no Urca cloud and no tracking.",
+    "links": [
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/urca"
+      ]
+    ],
+    "category": "DEVELOPER TOOLS"
+  },
+  {
     "title": "Game Software Factory",
     "platform": "Hermes · Multi-agent system",
     "image": "assets/factory-floor.jpg",
