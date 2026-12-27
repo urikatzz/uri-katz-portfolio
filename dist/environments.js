@@ -15,6 +15,7 @@ export const environments = [
   { name: 'GOLDEN GROVE', scene: 'forest', sky: ['#7d3741','#ffcb56'], ground: 0xb1b747, light: 3.3, weather: 'leaves' },
   { name: 'FIRST LIGHT', scene: 'dawn', sky: ['#23274b','#af7690'], ground: 0x99b14b, light: 3.0, moon: true, weather: 'stars' },
   { name: 'SUNRISE SUMMIT', scene: 'dawn', sky: ['#4275aa','#ffbd66'], ground: 0x9dc656, light: 3.7, sun: true },
+  { name: 'QUIET LAGOON', scene: 'coast', sky: ['#3d3f8f','#a9b8f5'], ground: 0x86b87a, light: 3.2, sun: true },
   { name: 'PLAYFUL MORNING', scene: 'forest', sky: ['#2f86d6','#bfe9ff'], ground: 0x8fc94f, light: 3.6, sun: true },
   { name: 'BATTLEFIELD DUSK', scene: 'dawn', sky: ['#3a2f45','#e8793f'], ground: 0xa89a6b, light: 3.0, sun: true },
   { name: 'MIDNIGHT HARBOR', scene: 'coast', sky: ['#061d2b','#2b7d86'], ground: 0x5f9c8c, light: 2.9, moon: true, weather: 'stars' },

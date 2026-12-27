@@ -8,8 +8,8 @@ My work spans Unity and C#, authoritative multiplayer, backend services, analyti
 
 The portfolio has two connected experiences:
 
-- **Classic portfolio — `index.html`** opens with an AI work section. It starts with [Game Software Factory](https://github.com/urikatzz/hermes-factory), an agent orchestration layer on Hermes that turns game ideas into playable Unity and web games. Select the factory floor screenshot to see the agents and their work orders at full size. Next come [Urca](https://github.com/urikatzz/urca), which runs the coding agents on a Mac from a phone, and two browser games: [Tanks Empires](https://urikatzz.github.io/TanksOfEmpiresWebOnline/) and [Magnet Tile Builder](https://urikatzz.github.io/Magnets/). The rest of the portfolio covers professional projects, personal games and 3D artwork.
-- **The Little Climb — `adventure.html`** follows a fox across 19 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
+- **Classic portfolio — `index.html`** opens with an AI projects section. It starts with [Game Software Factory](https://github.com/urikatzz/hermes-factory), an agent orchestration layer on Hermes that turns game ideas into playable Unity and web games. Select the factory floor screenshot to see the agents and their work orders at full size. Next come [Urca](https://github.com/urikatzz/urca), which runs the coding agents on a Mac from a phone, and two browser games: [Tanks Empires](https://urikatzz.github.io/TanksOfEmpiresWebOnline/) and [Magnet Tile Builder](https://urikatzz.github.io/Magnets/). The section ends with [AI Learning](https://urikatzz.github.io/ai-learning/), a free site that explains AI. The rest of the portfolio covers professional projects, personal games and 3D artwork.
+- **The Little Climb — `adventure.html`** follows a fox across 20 floating islands. Each stop has a different sky and a wooden sign with the project artwork. Select the sign to enlarge the image. Descriptions and available project links sit beside the island on desktop and below it on phones.
 
 ### Playing The Little Climb
 
@@ -17,7 +17,7 @@ Climb with **↑ / ↓**, **W / S**, the on-screen arrows, a mouse wheel or a tr
 
 On each island, the fox turns its head to follow your mouse. It faces the ladder while climbing and looks back toward the cursor when it lands.
 
-Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 54 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
+Collect three coins between each pair of islands. Each coin counts once, even if you backtrack. After all 57 are collected, use the replay button beside the score to start again. If 3D rendering is unavailable, the artwork, project links and navigation still work.
 
 For a local preview, run `node server.cjs` and open the [classic portfolio](http://127.0.0.1:4173/) or [The Little Climb](http://127.0.0.1:4173/adventure.html). After changing the classic project list, run `node build-adventure-data.cjs` to refresh the climb and `node --test` to check it.
 

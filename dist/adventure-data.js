@@ -142,6 +142,23 @@ export const games = [
     "category": "COMPANY GAME"
   },
   {
+    "title": "AI Learning",
+    "platform": "Web · Free & open",
+    "image": "assets/ai-learning.jpg",
+    "description": "A free site that explains AI from the basics to advanced topics. It has a searchable glossary of more than 200 terms, learning paths to follow in order, and interactive labs where you can train a tiny transformer and watch it learn.",
+    "links": [
+      [
+        "Start learning",
+        "https://urikatzz.github.io/ai-learning/"
+      ],
+      [
+        "View on GitHub",
+        "https://github.com/urikatzz/ai-learning"
+      ]
+    ],
+    "category": "LEARNING SITE"
+  },
+  {
     "title": "Magnet Tile Builder",
     "platform": "Web · Touch & desktop",
     "image": "assets/magnet-tile-builder.jpg",
